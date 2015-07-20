@@ -30,4 +30,4 @@ start the joint trajectory actionlib server:
     
 To start the hand control, we just next to run the baxter_dq_control node:
 
-    $ rosrun dq_robotics baxter_dq_control
+    rosrun dq_robotics baxter_dq_control
