@@ -21,10 +21,17 @@ EN | 中文
 ###Summary
 ***
 This work is divided into 3 steps.<br />
-Step 1 : design a torque controller to control the velocity in joint space<br />
-Step 2 : design a torque controller to control the position in Cartesian space<br />
-Step 3 : design a torque controller to control the force in Cartesian space<br />
+#####Step 1 : design a torque controller to control the velocity in joint space<br />
+step 1.1: control a joint at one time (the work where we are) <br />
+First we trun off the gravity compensations. And we get the informations(actual velocities) we want from the topic /robot/limb/right/gravity_compensation_torques, and then use the PID algrithm to control it(S0 joint). <br />
+Phenominon:<br />
+The joint can move in desired speed but vibrate. This is because the actual velocity is not so accurate. So we may need to have a filter.
 <br />
+step 1.2: control seven joints at one time<br />
+#####Step 2 : design a torque controller to control the position in Cartesian space<br />
+#####Step 3 : combine a torque controller to control the force in Cartesian space<br />
+
+
 #####Files Location:
 - ./demos/demos_sysu_baxter/src/HPFC
 <br /><br /><br />
