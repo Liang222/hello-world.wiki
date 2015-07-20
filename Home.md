@@ -22,5 +22,5 @@ Welcome to the hello-world wiki!
 横线
 ***
 
-$ this is code
+$ this is code just use a dollar symbol
 
