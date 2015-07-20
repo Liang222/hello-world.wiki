@@ -22,5 +22,12 @@ Welcome to the hello-world wiki!
 横线
 ***
 
-$ this is code just use a dollar symbol
+    $ this is code just use a dollar symbol
 
+start the joint trajectory actionlib server:
+
+    $ rosrun baxter_interface joint_trajectory_action_server.py 2>&1 &
+    
+To start the hand control, we just next to run the baxter_dq_control node:
+
+    $ rosrun dq_robotics baxter_dq_control
