@@ -1,20 +1,18 @@
 <a name="Top"></a>
 [\<< back to Mainpage](http://www.github.com/sysurobotics/sysu_baxter/wiki/mainpage_en)
 
-EN | [中文](http://www.github.com/sysurobotics/sysu_baxter/wiki/Collaborative_Manipulation_cn)
+EN | 中文
 
-#Demo 10 - Collaborative Manipulation
+#Demo 9 - Hybrid Position and Force Controller (unfinished)
 ***
 ***
-
 
 >#####Navigation
 1. <a href="#Summary">Summary</a>
 2. <a href="#Video">Video</a>
 3. <a href="#Quickstart">Quickstart</a>
 4. <a href="#Structure">Structure</a>
-5. <a href="#Reference">Reference</a>
-6. <a href="#FAQ">FAQ</a>
+5. <a href="#FAQ">FAQ</a>
 
 <br /><br /><br />
 
@@ -22,25 +20,20 @@ EN | [中文](http://www.github.com/sysurobotics/sysu_baxter/wiki/Collaborative_
 <a name="Summary"></a>
 ###Summary
 ***
-*baxter_dq_control* is a node that makes the baxter keep a ball with two hands whatever the arm moves.<br />
-So far this node has been tested on ROS indigo powered by Ubuntu 14.04 only. If you got any problem with the code, please contact us.<br />
+This work is divided into 3 steps.<br />
+Step 1 : design a torque controller to control the velocity in joint space<br />
+Step 2 : design a torque controller to control the position in Cartesian space<br />
+Step 3 : design a torque controller to control the force in Cartesian space<br />
+<br />
 #####Files Location:
-- ./demos/demos_sysu_baxter/src/ros_dqcontrol
-
-#####Subscriptions:
-- /robot/digital_io/left_itb_button0/state
-
-#####Publications:
-- /baxter_dqcontrol/left/pose
-- /baxter_dqcontrol/right/pose
-- /baxter_dqcontrol/left/error_info
+- ./demos/demos_sysu_baxter/src/HPFC
 <br /><br /><br />
 
 
 <a name="Video"></a>
 ###Video
 ***
-http://player.youku.com/player.php/sid/XMTI4Mzc4NzEwMA==/v.swf
+Wait
 <br /><br /><br />
 
 
@@ -73,11 +66,6 @@ When you run the baxter_dq_control node, it will do the next two things<br />
 **The first thing** is to define an original relative pose. Actuall baxter is keeping relative pose of it's two arms not changed When it holds a ball. It means we can't hold the ball without original relative pose.<br />
 **The second thing** is  tracking. The node will get the pose of both arms and caculates the reference pose of left arm using the pose of right arm and original relative pose. Then get the error of reference pose and actual pose and caculates the velocity of left arm's joint using PID Algorithm. 
 <br /><br /><br />
-
-<a name="Reference"></a>
-###Reference
-***
-http://sdk.rethinkrobotics.com/wiki/Collaborative_Manipulation
 
 <a name="FAQ"></a>
 ###FAQ
